@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { AiOutlineDelete } from 'react-icons/ai';
 import { BsArchiveFill, BsChatLeftTextFill } from 'react-icons/bs';
 import { FaVideo } from 'react-icons/fa';
@@ -6,6 +6,7 @@ import { FiPhoneCall } from 'react-icons/fi';
 import { MdNotificationsActive } from 'react-icons/md';
 import { useLoaderData, useParams } from 'react-router';
 import { toast } from 'react-toastify';
+import { FriendsContex } from '../Contex/FriendsProvider';
 
 const DetailsFriends = () => {
     const { id } = useParams();
@@ -13,16 +14,12 @@ const DetailsFriends = () => {
     const friend = books.find(book => book.id == id);
     const { name, bio, goal, picture, days_since_contact, next_due_date, status, tags } = friend;
 
-    const handleCallbtn = () => {
-        console.log('click Call')
-        toast('click')
-    }
-    const handleTextBtn = () => {
-        console.log('click Text')
-    }
-    const handleVideoBtn = () => {
-        console.log('click Video')
-    }
+    const {handleCallbtn, handleTextBtn, handleVideoBtn} = useContext(FriendsContex);
+  
+   
+   
+    
+    
     return (
         <div className='w-10/12 mx-auto mt-10 flex '>
             <div>
@@ -86,9 +83,9 @@ const DetailsFriends = () => {
 
                             <p className='mt-10 '>Quick Check-In</p>
                             <div className='space-x-15 '>
-                                <button onClick={handleCallbtn} className='btn w-58 h-20 mt-6'><FiPhoneCall />Call</button>
-                                <button onClick={handleTextBtn} className='btn w-58 h-20 mt-6'><BsChatLeftTextFill />Text</button>
-                                <button onClick={handleVideoBtn} className='btn w-58 h-20 mt-6'><FaVideo />Video</button>
+                                <button onClick={()=>handleCallbtn(friend)} className='btn w-58 h-20 mt-6'><FiPhoneCall />Call</button>
+                                <button onClick={() => handleTextBtn(friend)} className='btn w-58 h-20 mt-6'><BsChatLeftTextFill />Text</button>
+                                <button onClick={() => handleVideoBtn(friend)} className='btn w-58 h-20 mt-6'><FaVideo />Video</button>
                             </div>
                         </div>
 
